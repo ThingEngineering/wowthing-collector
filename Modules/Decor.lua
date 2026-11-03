@@ -16,14 +16,20 @@ local CHUNK_SIZE = 100
 function Module:OnEnable()
     WWTCSaved.decor = WWTCSaved.decor or {}
 
-    self.decor = {}
     self.searching = false
 
+    self:RegisterEvent('HOUSE_EDITOR_MODE_CHANGED')
     self:RegisterBucketEvent(
         { 'HOUSING_STORAGE_UPDATED', 'HOUSING_STORAGE_ENTRY_UPDATED' },
         5,
         'UpdateDecor'
     )
+end
+
+function Module:HOUSE_EDITOR_MODE_CHANGED(_, currentEditMode)
+    if currentEditMode == Enum.HouseEditorMode.ExteriorCustomization then
+        self:UpdateExteriorTypes()
+    end
 end
 
 function Module:UpdateDecor()
@@ -59,4 +65,19 @@ function Module:UpdateDecor()
         self.searching = false
         WWTCSaved.scanTimes.decor = time()
     end)
+end
+
+function Module:UpdateExteriorTypes()
+    local options = C_HouseExterior.GetHouseExteriorTypeOptions()
+    if options == nil then return end
+
+    local decor = WWTCSaved.decor
+    for _, option in ipairs(options.options) do
+        local decorID = 2000000 + option.houseExteriorTypeID
+        if option.isLocked or option.isInvalid then
+            decor[decorID] = nil
+        else
+            decor[decorID] = '1;0'
+        end
+    end
 end
