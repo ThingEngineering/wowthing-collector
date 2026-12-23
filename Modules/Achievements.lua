@@ -13,16 +13,21 @@ function Module:OnEnteringWorld()
 end
 
 function Module:UpdateAchievements()
-    Addon.charData.scanTimes['achievements'] = time()
+    WWTCSaved.scanTimes.achievements = time()
+    Addon.charData.scanTimes.achievements = time()
 
-    local achievements = {}
+    local accountAchievements = {}
+    local charAchievements = {}
+
     for _, achievement in ipairs(self.db.achievements) do
         local achievementId, alwaysSaveCriteria = unpack(achievement)
         local criteria = {}
-        local earnedByCharacter = select(13, GetAchievementInfo(achievementId))
+        local _, _, _, _, _, _, _, _, flags, _, _, _, earnedByCharacter = GetAchievementInfo(achievementId)
 
         -- This is nil if the achievement doesn't exist somehow
         if earnedByCharacter ~= nil then
+            local isAccountWide = bit.band(flags, ACHIEVEMENT_FLAGS_ACCOUNT) == ACHIEVEMENT_FLAGS_ACCOUNT
+            
             if alwaysSaveCriteria or not earnedByCharacter then
                 local numCriteria = self.db.criteria[achievementId] or GetAchievementNumCriteria(achievementId)
                 for i = 1, numCriteria do
@@ -33,12 +38,16 @@ function Module:UpdateAchievements()
                         break
                     end
                     
-                    -- characterName will be nil if the criteria is lying about being complete
-                    table.insert(criteria, characterName == nil and 0 or quantity)
+                    if isAccountWide then
+                        table.insert(criteria, quantity)
+                    else
+                        -- characterName will be nil if the criteria is lying about being complete
+                        table.insert(criteria, characterName == nil and 0 or quantity)
+                    end
                 end
             end
 
-            table.insert(achievements, {
+            table.insert(isAccountWide and accountAchievements or charAchievements, {
                 id = achievementId,
                 earned = earnedByCharacter,
                 criteria = criteria,
@@ -46,5 +55,6 @@ function Module:UpdateAchievements()
         end
     end
 
-    Addon.charData.achievements = achievements
+    WWTCSaved.achievements = accountAchievements
+    Addon.charData.achievements = charAchievements
 end
