@@ -26,6 +26,7 @@ Module.db.achievements = {
     { 14765 },-- Ramparts Racer
     { 14766 },-- Parasoling
     { 14799 },-- Sojourner of Maldraxxus
+    { 15411 },-- Synthe-supersized!
 }
 
 -- override number of criteria since GetAchievementNumCriteria lies
@@ -34,4 +35,5 @@ Module.db.criteria = {
     [11661] = 1, -- Artifact - Challenge - Color 3
     [11665] = 15, -- Artifact - Challenge - Color 4
     [15309] = 7, -- Tower Overwhelming (Mage Tower)
+    [15411] = 52, --Synthe-supersized!
 }
