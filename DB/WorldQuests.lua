@@ -113,12 +113,25 @@ Module.db.expansions = {
 
 -- AreaPOI ID -> unlock quest ID
 Module.db.poiToQuest = {
-    [8611] = 94865, -- Special Assignment: What Remains of a Temple Broken
-    [8612] = 94866, -- Special Assignment: Ours Once More!
-    [8523] = 94390, -- Special Assignment: A Hunter's Regret
-    [8695] = 95435, -- Special Assignment: Shade and Claw
-    [8471] = 92848, -- Special Assignment: The Grand Magister's Drink
-    [8524] = 94391, -- Special Assignment: Push Back the Light
-    [8588] = 94795, -- Special Assignment: Agents of the Shield
-    [8585] = 94743, -- Special Assignment: Precision Excision
+    -- TWW Worldsoul Memories
+    [7833] = 82207, -- Descendant of Distant Waters
+    [7834] = 82164, -- Reign of the Old Golds
+    [7835] = 82263, -- Elemental Fury
+    [7836] = 82260, -- Primal Predators
+    [7837] = 82321, -- Ancient Explorers
+    [7838] = 81985, -- The Worldcarvers
+    [7839] = 82286, -- Old Gods Forsaken
+    [7840] = 82285, -- A Wounded Soul
+    [8200] = 86476, -- Early Cartel Wars
+    [8201] = 86477, -- Kaja'mite Contact
+
+    -- MID Special Assignments
+    [8611] = 94865, -- What Remains of a Temple Broken
+    [8612] = 94866, -- Ours Once More!
+    [8523] = 94390, -- A Hunter's Regret
+    [8695] = 95435, -- Shade and Claw
+    [8471] = 92848, -- The Grand Magister's Drink
+    [8524] = 94391, -- Push Back the Light
+    [8588] = 94795, -- Agents of the Shield
+    [8585] = 94743, -- Precision Excision
 }
