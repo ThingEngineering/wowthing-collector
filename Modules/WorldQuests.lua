@@ -17,7 +17,7 @@ local CUIWM_GetAllWidgetsBySetID = C_UIWidgetManager.GetAllWidgetsBySetID
 local CUIWM_GetItemDisplayVisualizationInfo = C_UIWidgetManager.GetItemDisplayVisualizationInfo
 
 local PROCESS_INTERVAL = 0.05
-local SCAN_INTERVAL = 3--00
+local SCAN_INTERVAL = 300
 local QUEST_CHUNK_SIZE = 1
 
 local REWARD_TYPE_CURRENCY = 11
