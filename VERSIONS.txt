@@ -1,3 +1,12 @@
+v12.1.7.1
+---------
+- Added Housing exterior scanning.
+- Added Worldsoul Memory quests to world quest scanning.
+- Added Synthe-supersized! to manual achievement scanning.
+- Changed achievement scanning to save account-wide data once per account.
+- Changed world quest scanning to scan all zones again and (hopefully) break quests less.
+- Updated TOC for 12.1.7.
+
 v12.1.5.6
 ---------
 - Added Traveler's Log scanning.
